@@ -1,0 +1,19 @@
+def _sanitize_payload(parsed: Dict[str, Any], raw_text: str) -> Dict[str, Any]:
+    one  = parsed.get("one_liner") or ""
+    one  = one.strip() if isinstance(one, str) else ""
+
+    rating = parsed.get("rating", 3.0)
+    try:
+        rating = float(rating)
+    except Exception:
+        rating = 3.0
+    rating = max(1.0, min(5.0, rating))
+
+    complains = [c for c in parsed.get("complain", []) if isinstance(c, str) and c.strip()][:6]
+
+    return {
+        "one_liner": one,
+        "rating": round(rating, 1),
+        "complain": complains,
+        "raw_text_len": len(raw_text),
+    }
